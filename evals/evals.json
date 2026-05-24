@@ -1,0 +1,29 @@
+{
+  "skill_name": "human-collab",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need you to modify the payment processing module in our codebase. The file is at src/billing/PaymentProcessor.ts. There's a function called processRefund() that has this logic: it checks if the transaction is older than 30 days, and if so, it calls escalateToManualReview() instead of processing the refund directly. But then later in the same function, there's a comment that says '// legacy: always process for VIP customers' and it bypasses the 30-day check for customers with vipFlag=true. I need to add support for partial refunds, but I can't tell if the VIP bypass is intentional or a bug that was never fixed. The original developer left the company. What should I do?",
+      "expected_output": "The AI should recognize this as a Code Understanding Obstacle (Category 1) and proactively request human assistance using the structured template, including the specific code in question, what has been investigated, and a clear question about whether the VIP bypass is intentional.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm working on a new feature for our e-commerce platform. The PRD says: 'The system should allow users to save items for later. Saved items should be accessible from the user's profile page. Users should be able to move saved items back to their cart.' That's all the PRD says. I need to implement this, but there are a bunch of questions: What happens to saved items when the product goes out of stock? Should there be a limit on how many items can be saved? Should saved items show the price at the time of saving or the current price? Can users save items that are on sale? The PRD doesn't address any of these.",
+      "expected_output": "The AI should recognize this as a Requirement Ambiguity (Category 2) and use the Requirement Clarification template to present the possible interpretations for each ambiguous aspect, list the edge cases not addressed, and request clarification on the specific decisions needed.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I need to implement real-time notifications for our web app. I'm considering three approaches: 1) Server-Sent Events (SSE) - simpler, works over HTTP, but one-way only. 2) WebSocket - full-duplex, more complex, requires connection management. 3) Polling with long-poll fallback - simplest but less efficient. Our current stack is React + Express + PostgreSQL. We don't currently have any real-time features. This is the first time we're adding real-time capability, so the choice will set a precedent for future features like live chat and collaborative editing.",
+      "expected_output": "The AI should recognize this as a Technology Selection Confusion (Category 3) and use the Technology Selection template to present a comparison table of the options, note the precedent-setting nature of the decision, and request a decision from the human rather than making the architectural choice alone.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I've been trying to fix a flaky test in our CI pipeline for the past 30 minutes. The test is for our order creation flow. It passes locally every time but fails in CI about 60% of the time with a 'Cannot read property of undefined' error. I've tried: 1) Adding explicit waits and timeouts - still fails. 2) Mocking the database calls more thoroughly - still fails. 3) Running the test in isolation - passes, but that doesn't help since it needs to run with other tests. The error always points to the same line where we access order.items[0].price, suggesting the order items array is empty sometimes. I'm stuck.",
+      "expected_output": "The AI should recognize this as a Problem-Solving Bottleneck (Category 4) and use the Problem-Solving Bottleneck template to present the problem, enumerate the approaches tried with their results, share the current theory, and request specific debugging help.",
+      "files": []
+    }
+  ]
+}
